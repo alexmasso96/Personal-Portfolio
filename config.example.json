@@ -1,0 +1,136 @@
+{
+  "_comment": "Example of data/settings.json — the file the admin panel writes. Copy it to data/settings.json and edit, or just start the admin panel and fill the form in. Every REPLACE_ME is a credential: keep them out of version control (data/ is gitignored). Any key you omit falls back to the built-in default in src/lib/settings.ts.",
+
+  "siteTitle": "Your Name — Portfolio",
+
+  "githubAccounts": [
+    {
+      "label": "",
+      "username": "your-github-username",
+      "token": "REPLACE_ME"
+    }
+  ],
+
+  "gitlabAccounts": [
+    {
+      "label": "",
+      "url": "https://gitlab.example.com",
+      "publicUrl": "https://gitlab.example.com",
+      "token": "REPLACE_ME"
+    }
+  ],
+
+  "linkedinUrl": "https://www.linkedin.com/in/your-profile",
+
+  "featured": ["your-repo-name", "another-repo"],
+
+  "theme": "dark",
+
+  "feedLimit": 25,
+
+  "nav": {
+    "enabled": true,
+    "about": true,
+    "projects": true,
+    "activity": true,
+    "blog": true,
+    "contact": true
+  },
+
+  "og": {
+    "siteUrl": "https://example.com",
+    "title": "",
+    "description": "",
+    "style": "large"
+  },
+
+  "contactTo": "you@example.com",
+
+  "smtp": {
+    "host": "smtp.example.com",
+    "port": 587,
+    "user": "you@example.com",
+    "pass": "REPLACE_ME",
+    "from": ""
+  },
+
+  "imap": {
+    "host": "imap.example.com",
+    "port": 993,
+    "user": "",
+    "pass": "REPLACE_ME"
+  },
+
+  "autoReply": {
+    "enabled": false,
+    "subject": "Thanks for your message",
+    "body": "Hi {name},\n\nThanks for reaching out — your message arrived safely and I'll get back to you as soon as I can.\n\nThis is an automatic confirmation."
+  },
+
+  "releases": {
+    "enabled": true,
+    "intervalMins": 30,
+    "newBadgeDays": 14
+  },
+
+  "contact": {
+    "perHour": 3,
+    "perDay": 10,
+    "minSubmitSeconds": 2,
+    "maxMessageChars": 5000,
+    "maxNameChars": 200,
+    "captcha": {
+      "enabled": false,
+      "verifyUrl": "",
+      "secret": "REPLACE_ME",
+      "field": "captchaToken"
+    }
+  },
+
+  "_privacyPolicy": "Markdown shown on /privacy. Empty uses the built-in notice, which follows the retention thresholds above. Edited from the admin panel.",
+  "privacyPolicy": "",
+
+  "updates": {
+    "enabled": true,
+    "repoUrl": "https://github.com/alexmasso96/Personal-Portfolio",
+    "token": "",
+    "intervalHours": 6
+  },
+
+  "retention": {
+    "activeMonths": 24,
+    "archivedMonths": 12,
+    "guardUnread": false,
+    "guardUnreadDays": 30
+  },
+
+  "inbox": {
+    "autoRefresh": true,
+    "fastIntervalSecs": 120,
+    "fastWindowMins": 15,
+    "idleIntervalSecs": 1800
+  },
+
+  "profile": {
+    "name": "Your Name",
+    "headline": "What you do, in one line",
+    "location": "",
+    "about": "A paragraph or two about yourself. Blank lines separate paragraphs.",
+    "experience": [
+      {
+        "role": "Job title",
+        "company": "Company",
+        "period": "2023 — Present",
+        "description": "Optional one-liner about the role."
+      }
+    ],
+    "education": [
+      {
+        "school": "University",
+        "qualification": "Degree",
+        "period": "2018 — 2022"
+      }
+    ],
+    "skills": ["Skill one", "Skill two"]
+  }
+}

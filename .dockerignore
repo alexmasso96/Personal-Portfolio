@@ -1,0 +1,53 @@
+# Nothing here is needed to build the image, and some of it must never reach
+# one. The builder stage does `COPY . .`, and Next's file tracer follows the
+# runtime data paths, so anything left in the context can end up inside
+# .next/standalone and from there in the published image.
+
+# Runtime state: the admin password hash, SMTP and API credentials, and
+# visitors' messages. This is the important entry in this file.
+data/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Rebuilt inside the image; copying a host build in would also drag the host's
+# traced files along with it.
+.next/
+node_modules/
+out/
+build/
+
+# Version control and CI
+.git/
+.gitignore
+.github/
+
+# The operator's own deployment
+docker-compose.yml
+docker-compose.example.yml
+config.json
+
+# Documentation and tooling, none of it read at build or run time
+docs/
+guides/
+scripts/
+README.md
+CONTRIBUTING.md
+SECURITY.md
+RELEASE_NOTES.md
+LICENSE
+
+# Editors and OS
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*~
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+coverage/

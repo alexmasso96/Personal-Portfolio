@@ -1,0 +1,2933 @@
+/* ---- Themes ----
+   Each theme defines the full variable set; components only ever reference
+   variables. The active theme is set via data-theme on <html> (from
+   data/settings.json, chosen on the admin page). */
+
+:root,
+[data-theme="dark"] {
+  --bg: #0d1117;
+  --bg-panel: #161b22;
+  --bg-elev: #1c2128;
+  --border: #30363d;
+  --text: #e6edf3;
+  --text-muted: #8b949e;
+  --heading: #e6edf3;
+  --accent: #58a6ff;
+  --accent-2: #79c0ff;
+  --btn-primary: #238636;
+  --btn-primary-hover: #2ea043;
+  --btn-primary-text: #ffffff;
+  --pill-bg: #1f6feb33;
+  --pill-fg: #79c0ff;
+  --pill-border: #1f6feb55;
+  --danger: #f85149;
+  --danger-muted: #f0a3a3;
+  --danger-border: #6e2b2b;
+  /* Amber: "there is something to do", distinct from --danger's "something
+     is wrong". Used by the admin version pill when a release is waiting. */
+  --warn: #d29922;
+  --warn-bg: rgba(210, 153, 34, 0.14);
+  --warn-border: rgba(210, 153, 34, 0.45);
+  --warn-fg: #e3b341;
+  /* Green: running the newest release. Distinct from --btn-primary, which
+     is a button surface rather than a status colour. */
+  --ok: #3fb950;
+  --ok-bg: rgba(63, 185, 80, 0.14);
+  --ok-border: rgba(63, 185, 80, 0.4);
+  --ok-fg: #56d364;
+  --cell-outline: rgba(255, 255, 255, 0.04);
+  --nav-bg: rgba(13, 17, 23, 0.85);
+  --green-0: #161b22;
+  --green-1: #0e4429;
+  --green-2: #006d32;
+  --green-3: #26a641;
+  --green-4: #39d353;
+  --font-body: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+  --font-heading: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+  --heading-weight: 700;
+}
+
+/* Nordic: warm paper background, forest green + terracotta, serif headings */
+[data-theme="nordic"] {
+  --bg: #faf6f0;
+  --bg-panel: #f3ece3;
+  --bg-elev: #eae3d9;
+  --border: rgba(28, 25, 23, 0.12);
+  --text: #1c1917;
+  --text-muted: #6b6661;
+  --heading: #1e3a2f;
+  --accent: #1e3a2f;
+  /* Terracotta, darkened from #a85e44: the lighter tone measured 3.57:1 as
+     pill text and 4.48:1 as the hero headline, both short of WCAG AA. */
+  --accent-2: #8f4a33;
+  --btn-primary: #1e3a2f;
+  --btn-primary-hover: #8f4a33;
+  --btn-primary-text: #faf6f0;
+  --pill-bg: rgba(168, 94, 68, 0.12);
+  --pill-fg: #8f4a33;
+  --pill-border: rgba(168, 94, 68, 0.35);
+  --danger: #b3462b;
+  --danger-muted: #a85e44;
+  --danger-border: rgba(168, 94, 68, 0.5);
+  --warn: #8a6100;
+  --warn-bg: rgba(180, 130, 20, 0.14);
+  --warn-border: rgba(138, 97, 0, 0.4);
+  --warn-fg: #6f4e00;
+  --ok: #1a7f3c;
+  --ok-bg: rgba(26, 127, 60, 0.12);
+  --ok-border: rgba(26, 127, 60, 0.35);
+  --ok-fg: #14612d;
+  --cell-outline: rgba(28, 25, 23, 0.06);
+  --nav-bg: rgba(250, 246, 240, 0.88);
+  --green-0: #eae3d9;
+  --green-1: #cbd8cf;
+  --green-2: #92b09c;
+  --green-3: #5c876b;
+  --green-4: #2b5b3c;
+  --font-body: var(--font-inter), system-ui, -apple-system, sans-serif;
+  --font-heading: var(--font-playfair), Georgia, serif;
+  --heading-weight: 600;
+}
+
+/* "auto" follows the visitor's system preference: the dark palette on
+   :root already applies, and this swaps in the light one when the device
+   asks for light. The values below are the Nordic palette above — keep the
+   two in step if either changes. */
+@media (prefers-color-scheme: light) {
+  :root[data-theme="auto"] {
+    --bg: #faf6f0;
+    --bg-panel: #f3ece3;
+    --bg-elev: #eae3d9;
+    --border: rgba(28, 25, 23, 0.12);
+    --text: #1c1917;
+    --text-muted: #6b6661;
+    --heading: #1e3a2f;
+    --accent: #1e3a2f;
+    /* Terracotta, darkened from #a85e44: the lighter tone measured 3.57:1 as
+       pill text and 4.48:1 as the hero headline, both short of WCAG AA. */
+    --accent-2: #8f4a33;
+    --btn-primary: #1e3a2f;
+    --btn-primary-hover: #8f4a33;
+    --btn-primary-text: #faf6f0;
+    --pill-bg: rgba(168, 94, 68, 0.12);
+    --pill-fg: #8f4a33;
+    --pill-border: rgba(168, 94, 68, 0.35);
+    --danger: #b3462b;
+    --danger-muted: #a85e44;
+    --danger-border: rgba(168, 94, 68, 0.5);
+    --warn: #8a6100;
+    --warn-bg: rgba(180, 130, 20, 0.14);
+    --warn-border: rgba(138, 97, 0, 0.4);
+    --warn-fg: #6f4e00;
+    --ok: #1a7f3c;
+    --ok-bg: rgba(26, 127, 60, 0.12);
+    --ok-border: rgba(26, 127, 60, 0.35);
+    --ok-fg: #14612d;
+    --cell-outline: rgba(28, 25, 23, 0.06);
+    --nav-bg: rgba(250, 246, 240, 0.88);
+    --green-0: #eae3d9;
+    --green-1: #cbd8cf;
+    --green-2: #92b09c;
+    --green-3: #5c876b;
+    --green-4: #2b5b3c;
+    --font-body: var(--font-inter), system-ui, -apple-system, sans-serif;
+    --font-heading: var(--font-playfair), Georgia, serif;
+    --heading-weight: 600;
+  }
+}
+
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-heading);
+  font-weight: var(--heading-weight);
+  color: var(--heading);
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* ---- Layout ---- */
+main {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 56px 32px 0;
+}
+
+/* ---- Top navigation ---- */
+.site-nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--nav-bg);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+
+.site-nav-inner {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 12px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.site-nav-brand {
+  font-family: var(--font-heading);
+  font-weight: var(--heading-weight);
+  font-size: 1.05rem;
+  color: var(--heading);
+}
+
+.site-nav-brand:hover {
+  text-decoration: none;
+  color: var(--accent);
+}
+
+.site-nav-links {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.site-nav-links a {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.site-nav-links a:hover {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+/* Anchored sections shouldn't hide their heading under the sticky nav */
+section[id] {
+  scroll-margin-top: 64px;
+}
+
+/* ---- Project cards ---- */
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 18px;
+  min-height: 132px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  color: var(--text);
+  transition: border-color 0.15s, transform 0.15s, background 0.15s;
+}
+
+.project-card:hover {
+  border-color: var(--accent);
+  background: var(--bg-elev);
+  transform: translateY(-2px);
+  text-decoration: none;
+}
+
+/* The whole card is clickable without the card itself being an anchor: this
+   link stretches over it, so the release tag can be a separate link. */
+.project-card-link {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+  color: inherit;
+}
+
+.project-card-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+}
+
+.project-card:focus-within {
+  border-color: var(--accent);
+}
+
+.project-card-name {
+  font-size: 1.05rem;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.project-card-desc {
+  flex: 1;
+  color: var(--text-muted);
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+.project-card-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+.project-card-stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.project-card-stars svg {
+  width: 13px;
+  height: 13px;
+  fill: currentColor;
+}
+
+/* ---- Project filters ---- */
+.project-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.filter-chip {
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg-panel);
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 0.78rem;
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s, background 0.15s;
+}
+
+.filter-chip:hover {
+  color: var(--text);
+  border-color: var(--text-muted);
+}
+
+.filter-chip.is-active {
+  background: var(--pill-bg);
+  border-color: var(--pill-border);
+  color: var(--pill-fg);
+}
+
+.project-card-topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.topic-tag {
+  font-size: 0.68rem;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+}
+
+.project-card-lang {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.lang-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  display: inline-block;
+  /* A ring keeps a dark dot visible on the dark theme and vice versa. */
+  box-shadow: 0 0 0 1px var(--cell-outline);
+}
+
+.project-card-updated {
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.source-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+/* Running your own GitLab is a selling point, so it gets a label rather than
+   the same anonymous icon as the hosted service. */
+.source-chip.is-self-hosted {
+  padding: 1px 7px 1px 5px;
+  border-radius: 999px;
+  border: 1px solid var(--pill-border);
+  background: var(--pill-bg);
+  color: var(--pill-fg);
+}
+
+.source-chip.is-self-hosted svg {
+  fill: var(--pill-fg);
+}
+
+.source-chip-label {
+  font-size: 0.62rem;
+  letter-spacing: 0.02em;
+}
+
+/* Sits above the stretched card link so it can lead somewhere else. */
+.project-card-release {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-muted);
+}
+
+.project-card-release:hover {
+  text-decoration: none;
+}
+
+.project-card-tag {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 0.72rem;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--pill-bg);
+  color: var(--pill-fg);
+  border: 1px solid var(--pill-border);
+}
+
+.project-card-release:hover .project-card-tag {
+  border-color: var(--accent);
+}
+
+.release-badge {
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--bg);
+}
+
+.project-card-icons {
+  margin-left: auto;
+  display: flex;
+  gap: 8px;
+}
+
+.project-card-icons svg {
+  width: 15px;
+  height: 15px;
+  fill: var(--text-muted);
+}
+
+/* ---- Buttons / tags ---- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg-panel);
+  color: var(--text);
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.btn:hover {
+  border-color: var(--text-muted);
+  text-decoration: none;
+}
+
+.btn.primary {
+  background: var(--btn-primary);
+  border-color: var(--btn-primary);
+  color: var(--btn-primary-text);
+}
+
+.btn.primary:hover {
+  background: var(--btn-primary-hover);
+  border-color: var(--btn-primary-hover);
+}
+
+.btn svg {
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  color: var(--text);
+  background: var(--bg-panel);
+}
+
+.tag:hover {
+  border-color: var(--text-muted);
+  text-decoration: none;
+}
+
+.tag svg {
+  width: 13px;
+  height: 13px;
+  fill: currentColor;
+}
+
+/* ---- Hero ---- */
+.hero {
+  padding-bottom: 48px;
+  border-bottom: 1px solid var(--border);
+}
+
+.hero-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 32px;
+}
+
+.hero-intro {
+  min-width: 0;
+}
+
+.hero-avatar {
+  width: 132px;
+  height: 132px;
+  object-fit: cover;
+  flex-shrink: 0;
+  margin-top: 8px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  box-shadow: 0 0 0 4px var(--pill-bg);
+}
+
+/* Nordic: editorial rounded square with a terracotta offset shadow */
+[data-theme="nordic"] .hero-avatar {
+  border-radius: 18px;
+  box-shadow: 8px 8px 0 var(--pill-bg);
+}
+
+.hero h1 {
+  font-size: 2.6rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.hero-headline {
+  color: var(--accent-2);
+  font-size: 1.1rem;
+  font-weight: 500;
+  margin-top: 6px;
+}
+
+.hero .tagline {
+  color: var(--text-muted);
+  font-size: 1.05rem;
+  margin-top: 14px;
+  max-width: 640px;
+  /* Keep single line breaks typed into the admin About box */
+  white-space: pre-line;
+}
+
+.hero-links {
+  display: flex;
+  gap: 24px;
+  margin-top: 26px;
+  flex-wrap: wrap;
+}
+
+/* Buttons for the same platform sit close together; platforms are spaced out */
+.hero-link-group {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.tagline {
+  color: var(--text-muted);
+}
+
+/* ---- Sections ---- */
+section {
+  padding: 48px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+section h2 {
+  font-size: 1.5rem;
+  margin-bottom: 8px;
+}
+
+.section-sub {
+  color: var(--text-muted);
+  margin-bottom: 24px;
+  font-size: 0.95rem;
+}
+
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.section-head a {
+  font-size: 0.9rem;
+}
+
+/* ---- Blog ---- */
+.blog-page {
+  padding-bottom: 64px;
+}
+
+.blog-header {
+  padding: 8px 0 24px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 8px;
+}
+
+.post-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.post-item {
+  display: block;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+}
+
+.post-item:last-child {
+  border-bottom: none;
+}
+
+.post-item:hover {
+  text-decoration: none;
+}
+
+.post-item-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.post-item-title {
+  font-family: var(--font-heading);
+  font-weight: var(--heading-weight);
+  font-size: 1.15rem;
+  color: var(--heading);
+  transition: color 0.15s;
+}
+
+.post-item:hover .post-item-title {
+  color: var(--accent-2);
+}
+
+.post-date {
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  white-space: nowrap;
+}
+
+.post-summary {
+  color: var(--text-muted);
+  font-size: 0.92rem;
+  margin-top: 4px;
+}
+
+.post-header {
+  padding: 8px 0 20px;
+}
+
+.post-header h1 {
+  font-size: 2rem;
+}
+
+.post-header .post-date {
+  display: block;
+  margin-top: 6px;
+}
+
+/* ---- About ---- */
+.about-block {
+  margin-top: 24px;
+}
+
+.about-subhead {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  margin-bottom: 14px;
+}
+
+.about-entry {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.about-entry:last-child {
+  border-bottom: none;
+}
+
+.about-entry-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.about-period {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+.about-company {
+  color: var(--accent);
+  font-size: 0.9rem;
+}
+
+.about-entry p {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  margin-top: 6px;
+  white-space: pre-line;
+}
+
+.skill-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.skill-tag {
+  font-size: 0.82rem;
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg-panel);
+  color: var(--text);
+}
+
+/* ---- Heatmap ---- */
+.heatmap-panel {
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+  overflow-x: auto;
+}
+
+/* Cells are fluid: they shrink/grow so the full year always fits the panel
+   width on desktop (template columns are set inline to the week count).
+   minmax keeps a readable minimum on small screens, where the panel scrolls. */
+.heatmap-months {
+  display: grid;
+  gap: 3px;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  margin-left: 32px;
+  margin-bottom: 4px;
+  white-space: nowrap;
+}
+
+.heatmap-months span {
+  overflow: hidden;
+}
+
+.heatmap-body {
+  display: flex;
+  gap: 4px;
+}
+
+.heatmap-days {
+  display: grid;
+  grid-template-rows: repeat(7, 1fr);
+  gap: 3px;
+  font-size: 0.65rem;
+  color: var(--text-muted);
+  width: 28px;
+  flex-shrink: 0;
+}
+
+.heatmap-days span {
+  display: flex;
+  align-items: center;
+  line-height: 1;
+}
+
+.heatmap-grid {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(8px, 1fr);
+  grid-template-rows: repeat(7, 1fr);
+  gap: 3px;
+}
+
+.heatmap-cell {
+  aspect-ratio: 1 / 1;
+  min-width: 0;
+  border-radius: 2px;
+  background: var(--green-0);
+  outline: 1px solid var(--cell-outline);
+  outline-offset: -1px;
+}
+
+.heatmap-legend .heatmap-cell {
+  width: 11px;
+  height: 11px;
+}
+
+.heatmap-cell[data-level="1"] { background: var(--green-1); }
+.heatmap-cell[data-level="2"] { background: var(--green-2); }
+.heatmap-cell[data-level="3"] { background: var(--green-3); }
+.heatmap-cell[data-level="4"] { background: var(--green-4); }
+
+.heatmap-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 12px;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.heatmap-legend {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* ---- Activity feed ---- */
+.feed {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.feed-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.feed-item:last-child {
+  border-bottom: none;
+}
+
+.feed-glyph {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--text-muted);
+}
+
+.feed-glyph.release {
+  color: var(--green-3);
+}
+
+.feed-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.feed-line {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.feed-project {
+  color: var(--text);
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.feed-platform svg {
+  width: 12px;
+  height: 12px;
+  fill: var(--text-muted);
+  vertical-align: middle;
+}
+
+.feed-title {
+  display: block;
+  color: var(--text);
+  font-size: 0.95rem;
+  margin-top: 2px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.feed-time {
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  white-space: nowrap;
+  flex-shrink: 0;
+  padding-top: 2px;
+}
+
+/* ---- Contact ---- */
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 560px;
+}
+
+.contact-form label {
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  margin-top: 6px;
+  padding: 10px 12px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.9rem;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.contact-form textarea {
+  min-height: 140px;
+  resize: vertical;
+}
+
+.contact-form button {
+  align-self: flex-start;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.contact-form button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.form-status {
+  font-size: 0.85rem;
+}
+
+.form-status.ok { color: var(--green-4); }
+.form-status.err { color: var(--danger); }
+
+.admin-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+/* ---- Admin login ---- */
+.admin-login {
+  min-height: 70vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.admin-login-card {
+  width: 100%;
+  max-width: 360px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 28px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.admin-login-card h1 {
+  margin: 0;
+  font-size: 1.4rem;
+}
+
+.admin-login-card label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.admin-login-card input {
+  width: 100%;
+  padding: 10px 12px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.95rem;
+}
+
+.admin-login-card input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+/* Present from first paint and never moves: typing in the message field only
+   raises its contrast, so there is no layout shift and nothing to announce. */
+.privacy-note {
+  color: var(--text-muted);
+  border-left: 2px solid transparent;
+  padding-left: 0.75rem;
+  /* Pulled left by exactly the border plus the padding, so the text lines up
+     with the labels and fields above it while the accent bar that appears on
+     typing sits out in the gutter. */
+  margin: 0 0 0 calc(-0.75rem - 2px);
+  font-size: 0.82rem;
+  line-height: 1.5;
+  transition: color 300ms ease, border-color 300ms ease;
+}
+
+.privacy-note.is-active {
+  color: var(--text);
+  border-left-color: var(--accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .privacy-note {
+    transition: none;
+  }
+}
+
+.hp-field {
+  position: absolute;
+  left: -9999px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ---- Footer ---- */
+footer {
+  padding: 32px 0 48px;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+/* ---- Project page ---- */
+.project-page {
+  padding-bottom: 64px;
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 20px;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.project-header {
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--border);
+}
+
+.project-header h1 {
+  font-size: 2rem;
+  text-transform: capitalize;
+}
+
+.project-header .tagline {
+  margin-top: 8px;
+  font-size: 1.02rem;
+}
+
+.project-meta {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+
+.project-links {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+}
+
+.project-section {
+  padding: 32px 0;
+  border-bottom: none;
+}
+
+.project-section > h2 {
+  font-size: 1.3rem;
+  margin-bottom: 16px;
+}
+
+/* ---- Release card ---- */
+.release-card {
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.release-card.open {
+  border-color: var(--accent);
+}
+
+.release-toggle {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 16px 20px;
+  background: none;
+  border: none;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.95rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.release-toggle:hover {
+  background: var(--bg-elev);
+}
+
+.release-toggle-main {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+.release-toggle-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.release-toggle-meta svg {
+  width: 17px;
+  height: 17px;
+  fill: var(--text-muted);
+}
+
+.release-chevron {
+  transition: transform 0.15s;
+  font-size: 0.8rem;
+}
+
+.release-card.open .release-chevron {
+  transform: rotate(180deg);
+}
+
+.release-tag {
+  display: inline-block;
+  background: var(--pill-bg);
+  color: var(--pill-fg);
+  border: 1px solid var(--pill-border);
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.release-name {
+  font-weight: 600;
+}
+
+.release-date {
+  color: var(--text-muted);
+  font-size: 0.82rem;
+}
+
+.release-body {
+  padding: 0 20px 20px;
+}
+
+.release-notes h4,
+.release-assets h4 {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+
+.release-notes {
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.release-empty {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.release-assets {
+  margin-top: 18px;
+}
+
+.release-assets ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.release-assets li a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  font-size: 0.88rem;
+}
+
+.release-assets li a:hover {
+  border-color: var(--accent);
+  text-decoration: none;
+}
+
+.asset-name {
+  word-break: break-all;
+}
+
+.asset-size {
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+.release-permalink {
+  display: inline-block;
+  margin-top: 18px;
+  font-size: 0.85rem;
+}
+
+/* ---- README panel / markdown ---- */
+.readme-panel {
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 28px 32px;
+}
+
+.markdown {
+  font-size: 0.94rem;
+  line-height: 1.7;
+  word-wrap: break-word;
+}
+
+.markdown h1,
+.markdown h2,
+.markdown h3,
+.markdown h4 {
+  margin: 24px 0 12px;
+  line-height: 1.3;
+}
+
+.markdown h1 { font-size: 1.6rem; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+.markdown h2 { font-size: 1.3rem; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+.markdown h3 { font-size: 1.1rem; }
+.markdown h4 { font-size: 1rem; }
+
+.markdown p { margin: 12px 0; }
+.markdown ul,
+.markdown ol { margin: 12px 0; padding-left: 24px; }
+.markdown li { margin: 4px 0; }
+
+.markdown a { color: var(--accent); }
+
+.markdown code {
+  background: var(--bg-elev);
+  padding: 2px 6px;
+  border-radius: 5px;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 0.86em;
+}
+
+.markdown pre {
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 14px 16px;
+  overflow-x: auto;
+  margin: 14px 0;
+}
+
+.markdown pre code {
+  background: none;
+  padding: 0;
+}
+
+.markdown blockquote {
+  border-left: 3px solid var(--border);
+  padding-left: 14px;
+  color: var(--text-muted);
+  margin: 14px 0;
+}
+
+.markdown img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 6px;
+}
+
+.markdown table {
+  border-collapse: collapse;
+  margin: 14px 0;
+  display: block;
+  overflow-x: auto;
+}
+
+.markdown th,
+.markdown td {
+  border: 1px solid var(--border);
+  padding: 6px 12px;
+}
+
+.markdown th {
+  background: var(--bg-elev);
+}
+
+.markdown hr {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 20px 0;
+}
+
+/* ---- Admin ---- */
+.admin {
+  padding-bottom: 64px;
+}
+
+.admin-header {
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--border);
+}
+
+.admin-section {
+  padding: 32px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.admin-section > h2 {
+  font-size: 1.3rem;
+  margin-bottom: 16px;
+}
+
+.admin-section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.admin-section-head h2,
+.admin-section-head h3 {
+  margin-bottom: 0;
+}
+
+.admin-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.admin label,
+.admin-block-label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.admin-block-label {
+  margin-top: 16px;
+}
+
+.admin input,
+.admin textarea,
+.admin select {
+  width: 100%;
+  margin-top: 6px;
+  padding: 9px 12px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.9rem;
+}
+
+.admin textarea {
+  min-height: 80px;
+  resize: vertical;
+}
+
+.admin input:focus,
+.admin textarea:focus,
+.admin select:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.admin-hint {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  font-weight: 400;
+  margin-top: 6px;
+}
+
+/* ---- Theme picker ---- */
+.theme-picker {
+  display: flex;
+  gap: 10px;
+  margin-top: 6px;
+  flex-wrap: wrap;
+}
+
+.theme-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 14px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: border-color 0.15s;
+}
+
+.theme-option:hover {
+  border-color: var(--text-muted);
+}
+
+.theme-option.selected {
+  border-color: var(--accent);
+  outline: 1px solid var(--accent);
+  outline-offset: -1px;
+}
+
+.theme-swatch {
+  display: inline-flex;
+  gap: 3px;
+}
+
+.theme-swatch span {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+}
+
+/* ---- Blog editor ---- */
+.post-editor {
+  margin-top: 24px;
+  padding: 20px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.post-editor h3 {
+  margin-bottom: 12px;
+  font-size: 1rem;
+}
+
+.admin .post-content-input {
+  min-height: 260px;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 0.85rem;
+}
+
+.admin .admin-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text);
+  font-weight: 400;
+}
+
+.admin .admin-check input {
+  width: auto;
+  margin: 0;
+  accent-color: var(--green-3);
+}
+
+.admin-projects {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.admin .admin-project {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-weight: 400;
+  color: var(--text);
+}
+
+.admin-project input {
+  width: auto;
+  margin: 0;
+  accent-color: var(--green-3);
+}
+
+.admin-project-name {
+  flex: 1;
+  font-weight: 500;
+}
+
+.admin-project-platforms {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  text-transform: capitalize;
+}
+
+.admin-subsection {
+  margin-top: 24px;
+}
+
+.admin-subsection h3 {
+  font-size: 1rem;
+}
+
+.admin-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr auto;
+  gap: 10px;
+  align-items: start;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.admin-row.admin-row-4 {
+  grid-template-columns: 0.8fr 1.1fr 1.1fr 1.1fr auto;
+}
+
+.admin-row textarea {
+  grid-column: 1 / -1;
+}
+
+.admin-row input {
+  margin-top: 0;
+}
+
+.btn.danger {
+  border-color: var(--danger-border);
+  color: var(--danger-muted);
+  align-self: start;
+  cursor: pointer;
+}
+
+.btn.danger:hover {
+  border-color: var(--danger);
+}
+
+.admin-avatar {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 20px;
+  /* the wide OG thumbnail must be able to push the controls below itself
+     on narrow screens instead of crushing them */
+  flex-wrap: wrap;
+}
+
+.admin-avatar-preview {
+  width: 96px;
+  height: 96px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+}
+
+.admin-avatar-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  border: 1px dashed var(--border);
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  flex-shrink: 0;
+}
+
+.admin-avatar-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* The upload control is a <label class="btn">; undo the `.admin label`
+   form-label styling so it looks like the button it acts as */
+.admin-avatar-controls .btn {
+  cursor: pointer;
+  display: inline-flex;
+  font-size: 0.9rem;
+  color: var(--text);
+}
+
+/* ---- Avatar crop editor ---- */
+.avatar-crop-editor {
+  margin: 12px 0 20px;
+}
+
+.avatar-crop {
+  position: relative;
+  overflow: hidden;
+  /* width and aspect-ratio come inline from the crop config; on narrower
+     screens the box shrinks proportionally and the client measures it */
+  max-width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg-elev);
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.avatar-crop:active {
+  cursor: grabbing;
+}
+
+.avatar-crop img {
+  position: absolute;
+  max-width: none;
+  pointer-events: none;
+}
+
+.avatar-crop-guide {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px dashed var(--text-muted);
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.avatar-crop-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 12px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+
+.avatar-crop-actions .btn {
+  cursor: pointer;
+}
+
+/* Override the `.admin label` / `.admin input` form styling for the zoom row */
+.admin .avatar-zoom-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+}
+
+.admin .avatar-zoom {
+  width: 180px;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  accent-color: var(--accent);
+}
+
+.admin-avatar-controls input[type="file"] {
+  display: none;
+}
+
+.nav-toggles {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+  padding-left: 26px;
+}
+
+.admin-project-order {
+  display: flex;
+  gap: 6px;
+  margin-left: auto;
+}
+
+.admin-project-order .btn {
+  padding: 2px 10px;
+  cursor: pointer;
+}
+
+.admin-project-order .btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+/* OG thumbnail preview in the admin (16:9-ish, small) */
+.admin-og-preview-img {
+  width: 200px;
+  aspect-ratio: 1200 / 630;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+}
+
+.admin-og-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 200px;
+  aspect-ratio: 1200 / 630;
+  border-radius: 8px;
+  border: 1px dashed var(--border);
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  flex-shrink: 0;
+}
+
+/* Mock of how a pasted link unfurls, in the two supported styles */
+.og-preview {
+  margin-top: 8px;
+  max-width: 440px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--bg-panel);
+}
+
+.og-preview-large .og-preview-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1200 / 630;
+  object-fit: cover;
+}
+
+.og-preview-compact {
+  display: flex;
+  align-items: stretch;
+}
+
+.og-preview-compact .og-preview-image {
+  display: block;
+  width: 96px;
+  min-height: 96px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+/* Needs .og-preview for specificity: the per-style .og-preview-image rules
+   above set display: block and would win over a single class */
+.og-preview .og-preview-noimg {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  background: var(--bg-elev);
+}
+
+.og-preview-text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 12px 14px;
+  min-width: 0;
+}
+
+.og-preview-domain {
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  text-transform: lowercase;
+}
+
+.og-preview-title {
+  color: var(--text);
+  font-size: 0.95rem;
+  line-height: 1.3;
+}
+
+.og-preview-desc {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ---- Admin modal popups (inbox, compose) ---- */
+.admin-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.admin-modal {
+  width: 100%;
+  max-width: 760px;
+  max-height: 86vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.35);
+}
+
+.admin-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.admin-modal-head h3 {
+  font-size: 1.15rem;
+}
+
+.admin-modal-head-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.admin-modal-head-actions .btn {
+  cursor: pointer;
+}
+
+.admin-modal-body {
+  padding: 16px 20px 20px;
+  overflow-y: auto;
+}
+
+/* .admin prefix: must outrank the `.admin textarea` 80px min-height */
+.admin .compose-body-input {
+  min-height: 380px;
+  resize: vertical;
+}
+
+.compose-toolbar {
+  display: flex;
+  gap: 6px;
+  margin: 10px 0 0;
+}
+
+.compose-toolbar .btn {
+  padding: 3px 12px;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.compose-toolbar .btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.compose-tool-bold {
+  font-weight: 700;
+}
+
+.compose-tool-italic {
+  font-style: italic;
+}
+
+.compose-tool-active {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.compose-preview {
+  min-height: 380px;
+  margin-top: 6px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg-panel);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  overflow-y: auto;
+}
+
+.compose-preview p,
+.compose-preview ul,
+.compose-preview blockquote {
+  margin: 0 0 12px;
+}
+
+.compose-preview ul {
+  padding-left: 22px;
+}
+
+.admin .autoreply-input {
+  min-height: 140px;
+  resize: vertical;
+}
+
+/* ---- Mail window (two-pane: conversations | thread + composer) ---- */
+.mail-window {
+  display: flex;
+  width: 100%;
+  max-width: 1120px;
+  height: 88vh;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.35);
+  overflow: hidden;
+}
+
+.mail-sidebar {
+  width: 300px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid var(--border);
+  background: var(--bg-panel);
+}
+
+.mail-sidebar-head,
+.mail-main-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.mail-sidebar-head h3,
+.mail-main-head h3 {
+  font-size: 1.05rem;
+}
+
+.mail-sidebar-head .btn {
+  padding: 4px 12px;
+  font-size: 0.82rem;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.mail-sidebar-sub {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.mail-sidebar-sub .btn {
+  padding: 2px 10px;
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+
+.mail-filter.selected {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.mail-refresh-note {
+  color: var(--text-muted);
+  font-size: 0.72rem;
+  white-space: nowrap;
+}
+
+/* Amber = archive (reversible), red = delete (not) */
+.mail-btn-archive {
+  border-color: #b7791f;
+  color: #d69e2e;
+}
+
+.mail-btn-archive:hover {
+  border-color: #d69e2e;
+}
+
+.mail-meeting-chip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+  padding: 8px 12px;
+  border: 1px solid var(--pill-border);
+  border-radius: 10px;
+  background: var(--pill-bg);
+  color: var(--text);
+  font-size: 0.85rem;
+}
+
+.mail-meeting-chip-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.mail-meeting-chip-actions .btn {
+  padding: 2px 10px;
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+
+.mail-tool-meeting.selected {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.mail-conversations {
+  flex: 1;
+  overflow-y: auto;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mail-conversation {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg);
+  cursor: pointer;
+}
+
+.mail-conversation:hover {
+  border-color: var(--text-muted);
+}
+
+.mail-conversation.selected {
+  border-color: var(--accent);
+  background: var(--bg-elev);
+}
+
+.mail-conversation-name {
+  font-weight: 600;
+  color: var(--text);
+  font-size: 0.95rem;
+}
+
+.mail-conversation-email {
+  color: var(--accent);
+  font-size: 0.8rem;
+  overflow-wrap: anywhere;
+}
+
+.mail-conversation-last {
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.mail-conversation-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.mail-conversation-actions .btn {
+  flex: 1;
+  justify-content: center;
+  padding: 3px 8px;
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+
+/* The two per-conversation actions read as amber (schedule) and red
+   (destructive), matching the rest of the admin's button language. */
+.mail-btn-meet {
+  border-color: #b7791f;
+  color: #d69e2e;
+}
+
+.mail-btn-meet:hover {
+  border-color: #d69e2e;
+}
+
+.mail-btn-delete {
+  border-color: var(--danger-border);
+  color: var(--danger);
+}
+
+.mail-btn-delete:hover {
+  border-color: var(--danger);
+}
+
+.mail-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.mail-main-address {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  align-self: center;
+}
+
+.mail-thread {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.mail-bubble {
+  max-width: 78%;
+  padding: 10px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--bg-panel);
+}
+
+.mail-bubble.mail-out {
+  align-self: flex-end;
+  background: var(--pill-bg);
+  border-color: var(--pill-border);
+}
+
+.mail-bubble.mail-form {
+  border-style: dashed;
+}
+
+.mail-bubble-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  color: var(--text-muted);
+  font-size: 0.78rem;
+}
+
+.mail-bubble-subject {
+  margin-top: 4px;
+  font-weight: 600;
+  font-size: 0.88rem;
+  color: var(--text);
+}
+
+.mail-bubble .message-body {
+  margin-top: 6px;
+  font-size: 0.92rem;
+}
+
+.mail-composer {
+  border-top: 1px solid var(--border);
+  padding: 10px 14px 14px;
+  background: var(--bg-panel);
+}
+
+.mail-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.mail-toolbar .btn {
+  padding: 2px 9px;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+
+.mail-tool-underline {
+  text-decoration: underline;
+}
+
+.mail-tool-strike {
+  text-decoration: line-through;
+}
+
+.mail-tool-group {
+  display: flex;
+  gap: 4px;
+}
+
+.admin .mail-tool-font {
+  width: auto;
+  margin: 0;
+  padding: 3px 8px;
+  font-size: 0.82rem;
+}
+
+.admin .mail-tool-color {
+  width: 34px;
+  height: 28px;
+  margin: 0;
+  padding: 2px;
+  cursor: pointer;
+}
+
+.mail-tool-meeting {
+  margin-left: auto;
+}
+
+.mail-composer-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.mail-composer-input {
+  flex: 1;
+  min-height: 110px;
+  max-height: 260px;
+  overflow-y: auto;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 0.93rem;
+  line-height: 1.55;
+  outline: none;
+}
+
+.mail-composer-input:focus {
+  border-color: var(--accent);
+}
+
+.mail-composer-input:empty::before {
+  content: attr(data-placeholder);
+  color: var(--text-muted);
+}
+
+.mail-send {
+  flex-shrink: 0;
+  width: 46px;
+  height: 46px;
+  justify-content: center;
+  border-radius: 50%;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.mail-send:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+@media (max-width: 820px) {
+  .mail-window {
+    flex-direction: column;
+    height: 92vh;
+  }
+  .mail-sidebar {
+    width: auto;
+    max-height: 38%;
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
+  .mail-tool-meeting {
+    margin-left: 0;
+  }
+}
+
+/* ---- Conversation view ---- */
+.thread-back {
+  padding: 2px 10px;
+  margin-right: 10px;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.thread-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.thread-item {
+  max-width: 85%;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px 14px;
+  background: var(--bg-panel);
+}
+
+.thread-item.thread-out {
+  align-self: flex-end;
+  background: var(--pill-bg);
+  border-color: var(--pill-border);
+}
+
+.thread-item.thread-form {
+  border-style: dashed;
+}
+
+.thread-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+}
+
+.thread-subject {
+  margin-top: 4px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--text);
+}
+
+.thread-item .message-body {
+  margin-top: 6px;
+}
+
+/* ---- Admin messages inbox ---- */
+.message-count {
+  display: inline-block;
+  margin-left: 10px;
+  padding: 1px 10px;
+  border-radius: 999px;
+  background: var(--pill-bg);
+  border: 1px solid var(--pill-border);
+  color: var(--pill-fg);
+  font-size: 0.8rem;
+  font-weight: 600;
+  vertical-align: 2px;
+}
+
+.message-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.message-card {
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 16px;
+}
+
+.message-head {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.message-name {
+  color: var(--text);
+}
+
+.message-email {
+  font-size: 0.9rem;
+}
+
+.message-date {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  margin-left: auto;
+}
+
+.message-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.message-actions .btn {
+  padding: 2px 10px;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.message-body {
+  margin-top: 8px;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.admin-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 28px;
+  flex-wrap: wrap;
+}
+
+.admin-actions .btn {
+  cursor: pointer;
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 820px) {
+  main {
+    padding: 40px 20px 0;
+  }
+  /* On small screens the nav can wrap to several rows; a static bar avoids
+     covering anchored headings, and no sticky bar means no scroll offset. */
+  .site-nav {
+    position: static;
+  }
+  .site-nav-inner {
+    padding: 12px 20px;
+  }
+  section[id] {
+    scroll-margin-top: 0;
+  }
+  .hero h1 {
+    font-size: 2rem;
+  }
+  .hero-top {
+    flex-direction: column-reverse;
+    gap: 20px;
+  }
+  .hero-avatar {
+    width: 104px;
+    height: 104px;
+    margin-top: 0;
+  }
+  .admin-row,
+  .admin-row.admin-row-4 {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Test-connection controls: the transport's own error text can be long, so
+   it wraps under the button rather than stretching the row. */
+.admin-test-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+
+.admin-test-row .form-status {
+  font-size: 0.82rem;
+  word-break: break-word;
+}
+
+/* Available to assistive technology, out of the visual flow. Used where a
+   graphic carries information that has to exist as text somewhere. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---- Focus and motion ----
+   Focus is visible on every interactive element, using :focus-visible so a
+   mouse click does not leave a ring behind but keyboard navigation always
+   shows where it is. */
+:where(a, button, input, textarea, select, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* The card's link is stretched across the whole card, so its own outline
+   would be an odd shape — ring the card instead. */
+.project-card:focus-within {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.project-card-link:focus-visible {
+  outline: none;
+}
+
+/* Respect a stated preference for less movement: no smooth scrolling, no
+   hover lift, no transitions. Nothing here is load-bearing. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .project-card:hover {
+    transform: none;
+  }
+}
+
+/* ---- Print ----
+   A printed portfolio is a CV: keep the words, drop the furniture. Link URLs
+   are spelled out because a printed link is otherwise a dead end. */
+@media print {
+  .site-nav,
+  .hero-links,
+  .contact-form,
+  .privacy-note,
+  .project-filters,
+  .heatmap-legend,
+  footer {
+    display: none !important;
+  }
+
+  body {
+    background: #fff;
+    color: #000;
+  }
+
+  main {
+    max-width: none;
+    padding: 0;
+  }
+
+  a {
+    color: #000;
+    text-decoration: underline;
+  }
+
+  /* Only for links that lead somewhere off the page. */
+  .project-card-release[href^="http"]::after,
+  .about-entry a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 0.75em;
+    word-break: break-all;
+  }
+
+  .project-card,
+  .heatmap-panel,
+  .post-item {
+    border: 1px solid #ccc;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  h1,
+  h2,
+  h3 {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+}
+
+/* ---- Admin version pill (bottom-left) and its update dialog ---- */
+.version-pill {
+  position: fixed;
+  left: 16px;
+  bottom: 16px;
+  z-index: 90;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--bg-elev);
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+}
+
+.version-pill:hover {
+  color: var(--text);
+  border-color: var(--accent);
+}
+
+.version-pill-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--text-muted);
+}
+
+/* Three states: green running the newest release, amber with one waiting,
+   and the neutral grey above when the answer could not be fetched at all.
+   Colour is never the only signal — the label and the dialog say the same
+   thing in words.
+
+   Each tint is translucent, so it is composited over an opaque base rather
+   than set as the background: the pill floats over scrolling content, and
+   page text showing through it is unreadable. */
+.version-pill.current {
+  background-color: var(--bg-elev);
+  background-image: linear-gradient(var(--ok-bg), var(--ok-bg));
+  border-color: var(--ok-border);
+  color: var(--ok-fg);
+}
+
+.version-pill.current .version-pill-dot {
+  background: var(--ok);
+}
+
+.version-pill.update {
+  background-color: var(--bg-elev);
+  background-image: linear-gradient(var(--warn-bg), var(--warn-bg));
+  border-color: var(--warn-border);
+  color: var(--warn-fg);
+}
+
+.version-pill.update .version-pill-dot {
+  background: var(--warn);
+}
+
+.version-pill-badge {
+  padding-left: 8px;
+  /* currentColor so the divider follows whichever state is active */
+  border-left: 1px solid currentColor;
+  font-weight: 600;
+}
+
+.version-modal {
+  max-width: 640px;
+}
+
+.version-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 28px;
+  padding-bottom: 14px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.version-facts > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.version-fact-label {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.version-facts strong {
+  font-size: 1.05rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.version-fact-new {
+  color: var(--warn-fg);
+}
+
+.version-note {
+  margin: 0 0 12px;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.version-note.err {
+  color: var(--danger);
+}
+
+.version-h4 {
+  margin: 18px 0 8px;
+  font-size: 0.95rem;
+  color: var(--heading);
+}
+
+.version-steps {
+  margin: 0 0 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg-panel);
+  overflow-x: auto;
+  font-size: 0.88rem;
+  line-height: 1.7;
+}
+
+.version-notes {
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg-panel);
+  font-size: 0.92rem;
+  max-height: 42vh;
+  overflow-y: auto;
+}
+
+.version-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 16px;
+  font-size: 0.85rem;
+}
+
+.version-checked {
+  color: var(--text-muted);
+}
+
+/* The pill sits where a phone's own UI wants to be; keep it clear of the
+   bottom edge and let it shrink. */
+@media (max-width: 640px) {
+  .version-pill {
+    left: 10px;
+    bottom: 10px;
+    padding: 6px 11px;
+    font-size: 0.8rem;
+  }
+}
+
+@media print {
+  .version-pill {
+    display: none;
+  }
+}
+
+.version-source {
+  margin: 0 0 12px;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  overflow-wrap: anywhere;
+}
+
+.version-source-name {
+  color: var(--text);
+}
+
+.admin-inline-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* ---- Markdown editor: styled where you type, not beside it ----
+   A highlighted copy of the text sits behind a transparent textarea. The two
+   must lay out identically, so both use the same font, size, line height,
+   padding and wrapping — and the highlight may change colour and weight but
+   never size or spacing. The field is monospaced because a bold run in a
+   monospaced face occupies exactly the width of the plain one. */
+.privacy-modal {
+  max-width: 860px;
+}
+
+.md-editor {
+  position: relative;
+  height: 58vh;
+  min-height: 320px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg-panel);
+  overflow: hidden;
+}
+
+.md-highlight,
+.admin .md-input {
+  margin: 0;
+  padding: 14px 16px;
+  border: 0;
+  width: 100%;
+  height: 100%;
+  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas,
+    monospace;
+  font-size: 0.9rem;
+  line-height: 1.65;
+  tab-size: 2;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+
+.md-highlight {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  color: var(--text);
+  pointer-events: none;
+}
+
+.md-highlight code {
+  font: inherit;
+  background: none;
+  padding: 0;
+}
+
+.admin .md-input {
+  position: absolute;
+  inset: 0;
+  resize: none;
+  background: transparent;
+  /* The text is painted by the backdrop; only the caret and selection come
+     from the textarea itself. */
+  color: transparent;
+  caret-color: var(--accent);
+  min-height: 0;
+}
+
+.admin .md-input:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.md-heading {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.md-strong {
+  font-weight: 700;
+}
+
+.md-em {
+  color: var(--accent-2);
+}
+
+.md-code {
+  color: var(--accent-2);
+  background: var(--bg-elev);
+  border-radius: 3px;
+}
+
+.md-link {
+  color: var(--accent);
+}
+
+.md-marker {
+  color: var(--accent-2);
+  font-weight: 700;
+}
+
+.md-quote {
+  color: var(--text-muted);
+}

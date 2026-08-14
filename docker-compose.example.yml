@@ -1,0 +1,162 @@
+# Example deployment. Copy to docker-compose.yml, copy .env.example to .env,
+# then `docker compose up -d --build`.
+#
+# TOPOLOGY: two containers from one image.
+#
+#   portfolio        public site, ADMIN_ENABLED=false — the admin routes do not
+#                    exist in this container at all, so exposing it to the
+#                    internet cannot expose the panel.
+#   portfolio-admin  the same image with the panel switched on, published on a
+#                    private address only.
+#
+# The admin always requires a password (see ADMIN_PASSWORD in .env), so it is
+# protected even if you publish it more widely than the default. If you would
+# rather run a single container, see the note at the bottom.
+#
+# Compose reads .env to fill in the ${...} references below; it does not pass
+# .env into the containers by itself. That is why every setting appears here
+# explicitly. Both services get the same values — they run the same background
+# jobs and share ./data — and only ADMIN_ENABLED and the published address
+# differ. Anything saved from the admin panel lands in data/settings.json and
+# wins over these from then on, so leave a value empty if you would rather set
+# it in the panel.
+
+services:
+  portfolio:
+    build: .
+    image: portfolio-site:latest
+    container_name: portfolio
+    restart: unless-stopped
+    ports:
+      # Public site. Point your reverse proxy or tunnel here.
+      - "${PUBLIC_BIND:-0.0.0.0}:3080:3000"
+    environment:
+      - ADMIN_ENABLED=false
+      # Git sources
+      - GITHUB_USERNAME=${GITHUB_USERNAME:-}
+      - GITHUB_TOKEN=${GITHUB_TOKEN:-}
+      - GITLAB_URL=${GITLAB_URL:-}
+      - GITLAB_PUBLIC_URL=${GITLAB_PUBLIC_URL:-}
+      - GITLAB_TOKEN=${GITLAB_TOKEN:-}
+      - LINKEDIN_URL=${LINKEDIN_URL:-}
+      # State, shared with the admin container through the ./data mount
+      - MESSAGES_FILE=/app/data/messages.json
+      - SETTINGS_FILE=/app/data/settings.json
+      - LOG_LEVEL=${LOG_LEVEL:-info}
+      # Site and profile
+      - SITE_TITLE=${SITE_TITLE:-}
+      - THEME=${THEME:-}
+      - FEATURED_PROJECTS=${FEATURED_PROJECTS:-}
+      - OG_SITE_URL=${OG_SITE_URL:-}
+      - PROFILE_NAME=${PROFILE_NAME:-}
+      - PROFILE_HEADLINE=${PROFILE_HEADLINE:-}
+      - PROFILE_LOCATION=${PROFILE_LOCATION:-}
+      - PROFILE_ABOUT=${PROFILE_ABOUT:-}
+      # Mail. The contact form lives on the public site, so this container
+      # sends mail too — not just the admin one.
+      - CONTACT_TO=${CONTACT_TO:-}
+      - SMTP_HOST=${SMTP_HOST:-}
+      - SMTP_PORT=${SMTP_PORT:-587}
+      - SMTP_USER=${SMTP_USER:-}
+      - SMTP_PASS=${SMTP_PASS:-}
+      - SMTP_FROM=${SMTP_FROM:-}
+      - IMAP_HOST=${IMAP_HOST:-}
+      - IMAP_PORT=${IMAP_PORT:-993}
+      - IMAP_USER=${IMAP_USER:-}
+      - IMAP_PASS=${IMAP_PASS:-}
+      # Background jobs and contact-form limits
+      - RETENTION_ACTIVE_MONTHS=${RETENTION_ACTIVE_MONTHS:-24}
+      - RETENTION_ARCHIVED_MONTHS=${RETENTION_ARCHIVED_MONTHS:-12}
+      - RELEASE_INTERVAL_MINS=${RELEASE_INTERVAL_MINS:-30}
+      - NEW_BADGE_DAYS=${NEW_BADGE_DAYS:-14}
+      - CONTACT_PER_HOUR=${CONTACT_PER_HOUR:-3}
+      - CONTACT_PER_DAY=${CONTACT_PER_DAY:-10}
+      # Update check (only the admin container acts on it)
+      - UPDATE_REPO_URL=${UPDATE_REPO_URL:-}
+      - UPDATE_TOKEN=${UPDATE_TOKEN:-}
+    volumes:
+      - ./data:/app/data
+    networks:
+      - public
+
+  portfolio-admin:
+    image: portfolio-site:latest
+    container_name: portfolio-admin
+    restart: unless-stopped
+    depends_on:
+      - portfolio
+    ports:
+      # Defaults to loopback: reach it over an SSH tunnel or from the host.
+      # Set ADMIN_BIND in .env to widen it deliberately — 0.0.0.0 for the whole
+      # LAN, or a Tailscale address (100.x.y.z) to keep it on your tailnet.
+      - "${ADMIN_BIND:-127.0.0.1}:3081:3000"
+    environment:
+      - ADMIN_ENABLED=true
+      # Leave unset on first run: a password is generated and written to the
+      # logs once (`docker logs portfolio-admin`). Set it here to choose your
+      # own, or use ADMIN_PASSWORD_HASH to keep the plaintext out of .env.
+      # These three are deliberately absent from the public container.
+      - ADMIN_PASSWORD=${ADMIN_PASSWORD:-}
+      - ADMIN_PASSWORD_HASH=${ADMIN_PASSWORD_HASH:-}
+      - ADMIN_SESSION_SECRET=${ADMIN_SESSION_SECRET:-}
+      # Git sources
+      - GITHUB_USERNAME=${GITHUB_USERNAME:-}
+      - GITHUB_TOKEN=${GITHUB_TOKEN:-}
+      - GITLAB_URL=${GITLAB_URL:-}
+      - GITLAB_PUBLIC_URL=${GITLAB_PUBLIC_URL:-}
+      - GITLAB_TOKEN=${GITLAB_TOKEN:-}
+      - LINKEDIN_URL=${LINKEDIN_URL:-}
+      # State, shared with the public container through the ./data mount
+      - MESSAGES_FILE=/app/data/messages.json
+      - SETTINGS_FILE=/app/data/settings.json
+      - LOG_LEVEL=${LOG_LEVEL:-info}
+      # Site and profile
+      - SITE_TITLE=${SITE_TITLE:-}
+      - THEME=${THEME:-}
+      - FEATURED_PROJECTS=${FEATURED_PROJECTS:-}
+      - OG_SITE_URL=${OG_SITE_URL:-}
+      - PROFILE_NAME=${PROFILE_NAME:-}
+      - PROFILE_HEADLINE=${PROFILE_HEADLINE:-}
+      - PROFILE_LOCATION=${PROFILE_LOCATION:-}
+      - PROFILE_ABOUT=${PROFILE_ABOUT:-}
+      # Mail. This container also reads and replies to conversations over IMAP.
+      - CONTACT_TO=${CONTACT_TO:-}
+      - SMTP_HOST=${SMTP_HOST:-}
+      - SMTP_PORT=${SMTP_PORT:-587}
+      - SMTP_USER=${SMTP_USER:-}
+      - SMTP_PASS=${SMTP_PASS:-}
+      - SMTP_FROM=${SMTP_FROM:-}
+      - IMAP_HOST=${IMAP_HOST:-}
+      - IMAP_PORT=${IMAP_PORT:-993}
+      - IMAP_USER=${IMAP_USER:-}
+      - IMAP_PASS=${IMAP_PASS:-}
+      # Background jobs and contact-form limits
+      - RETENTION_ACTIVE_MONTHS=${RETENTION_ACTIVE_MONTHS:-24}
+      - RETENTION_ARCHIVED_MONTHS=${RETENTION_ARCHIVED_MONTHS:-12}
+      - RELEASE_INTERVAL_MINS=${RELEASE_INTERVAL_MINS:-30}
+      - NEW_BADGE_DAYS=${NEW_BADGE_DAYS:-14}
+      - CONTACT_PER_HOUR=${CONTACT_PER_HOUR:-3}
+      - CONTACT_PER_DAY=${CONTACT_PER_DAY:-10}
+      # Update check (only the admin container acts on it)
+      - UPDATE_REPO_URL=${UPDATE_REPO_URL:-}
+      - UPDATE_TOKEN=${UPDATE_TOKEN:-}
+    volumes:
+      - ./data:/app/data
+    networks:
+      # Deliberately not on the same network as the public container. They
+      # share the data volume and have no reason to reach each other; keeping
+      # them apart means a compromise of the internet-facing container cannot
+      # simply call the admin API over the Docker network.
+      - admin
+
+networks:
+  public:
+  admin:
+
+# SINGLE-CONTAINER ALTERNATIVE
+#
+# Run only the `portfolio` service, set ADMIN_ENABLED=true on it, add the three
+# ADMIN_* variables from the admin service, and drop `portfolio-admin`. /admin
+# then lives on the same origin as the public site, protected by the password.
+# Simpler to run; the trade-off is that the login page is reachable from
+# wherever the site is.
