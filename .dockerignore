@@ -32,7 +32,6 @@ config.json
 # Documentation and tooling, none of it read at build or run time
 docs/
 guides/
-scripts/
 README.md
 CONTRIBUTING.md
 SECURITY.md

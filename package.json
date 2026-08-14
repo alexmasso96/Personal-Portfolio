@@ -5,8 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start",
-    "release": "bash scripts/release.sh"
+    "start": "next start"
   },
   "dependencies": {
     "imapflow": "^1.6.6",

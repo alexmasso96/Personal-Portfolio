@@ -93,7 +93,7 @@ src/proxy.ts      first gate in front of the admin
 src/instrumentation.ts   starts the background jobs
 guides/           how-to documentation
 docs/             screenshots and other assets
-scripts/          maintenance tooling, not shipped in the running app
+.github/workflows/  release automation, not shipped in the running app
 public/           static files served as-is
 data/             runtime state — gitignored, mounted as a volume
 ```

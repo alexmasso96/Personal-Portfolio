@@ -1,0 +1,187 @@
+name: Release
+
+# Publishes a GitHub release for the version in package.json, using that
+# version's section of RELEASE_NOTES.md as the body.
+#
+# package.json is the single source of truth for the version — it is what the
+# admin's version pill reports as "running" — so the tag is always
+# v<package.json version> and there is no version input to get wrong.
+#
+# Two ways in:
+#
+#   Automatic  Push to main touching package.json. If a release already exists
+#              for that version the run stops without failing, so ordinary
+#              pushes and re-runs are harmless. Bumping the version is the
+#              whole release ceremony.
+#
+#   Manual     Run this workflow from the Actions tab. Use dry_run to see
+#              exactly what would be published without publishing it.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - package.json
+      - RELEASE_NOTES.md
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Print the notes without publishing"
+        type: boolean
+        default: false
+      with_commits:
+        description: "Append the commit list since the last tag"
+        type: boolean
+        default: false
+
+# A release is not something to run twice at once, and a superseded run should
+# finish rather than be cancelled halfway through creating a tag.
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          # The commit list needs history; the shallow default has none.
+          fetch-depth: 0
+
+      - name: Read the version
+        id: version
+        run: |
+          version=$(node -p "require('./package.json').version")
+          [ -n "$version" ] || { echo "::error::package.json has no version"; exit 1; }
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "tag=v$version" >> "$GITHUB_OUTPUT"
+          # A version with a suffix (1.1.0-rc1) is published as a prerelease.
+          # This matters beyond presentation: the update check reads GitHub's
+          # /releases/latest, which excludes prereleases, so a release
+          # candidate will not light up the update pill on every deployment.
+          # A case glob rather than grep: matching a bare "-" is exactly the
+          # pattern that trips different greps up differently, and a
+          # misdetection here would quietly publish a release candidate as the
+          # latest stable release.
+          case "$version" in
+            *-*) echo "prerelease=true" >> "$GITHUB_OUTPUT" ;;
+            *)   echo "prerelease=false" >> "$GITHUB_OUTPUT" ;;
+          esac
+
+      - name: Check whether this version is already released
+        id: exists
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.version.outputs.tag }}
+        run: |
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          elif git rev-parse -q --verify "refs/tags/$TAG" >/dev/null; then
+            # A tag without a release: publishing would silently attach the
+            # notes to whatever that tag already points at. Refuse instead.
+            echo "::error::Tag $TAG already exists but has no release. Delete the tag or bump the version in package.json."
+            exit 1
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Skip — already released
+        if: steps.exists.outputs.exists == 'true' && github.event_name == 'push'
+        run: |
+          echo "${{ steps.version.outputs.tag }} is already released. Bump the version in package.json to publish a new one." >> "$GITHUB_STEP_SUMMARY"
+
+      # A manual run that would do nothing is a mistake worth reporting, where
+      # the same state on a push is just an ordinary commit.
+      - name: Fail — already released
+        if: steps.exists.outputs.exists == 'true' && github.event_name == 'workflow_dispatch'
+        run: |
+          echo "::error::${{ steps.version.outputs.tag }} is already released. Bump the version in package.json first."
+          exit 1
+
+      - name: Extract the notes for this version
+        if: steps.exists.outputs.exists == 'false'
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          # Everything between "## <version>" and the next "## " heading. A
+          # "### " subheading does not match, so the section keeps its own
+          # structure.
+          # Blank lines around the section are trimmed in the same pass: hold
+          # each run of them back and only emit it once more content follows,
+          # so leading and trailing padding never reaches the release body.
+          awk -v want="## $VERSION" '
+            $0 == want { found = 1; next }
+            found && /^## / { exit }
+            found {
+              if ($0 ~ /^[[:space:]]*$/) { if (started) pending++; next }
+              while (pending-- > 0) print ""
+              pending = 0; started = 1
+              print
+            }
+          ' RELEASE_NOTES.md > "$RUNNER_TEMP/notes.md"
+
+          if [ ! -s "$RUNNER_TEMP/notes.md" ]; then
+            echo "::error::RELEASE_NOTES.md has no '## $VERSION' section. Add one before releasing — a release with no notes is what the update pill shows to everyone who runs this project."
+            exit 1
+          fi
+
+      - name: Append the commit list
+        if: steps.exists.outputs.exists == 'false' && inputs.with_commits
+        run: |
+          prev=$(git describe --tags --abbrev=0 2>/dev/null || true)
+          if [ -n "$prev" ]; then
+            log=$(git log --no-merges --pretty='- %s' "${prev}..HEAD")
+            range="since ${prev}"
+          else
+            log=$(git log --no-merges --pretty='- %s')
+            range="full history"
+          fi
+          if [ -n "$log" ]; then
+            {
+              printf '\n<details><summary>Commits (%s)</summary>\n\n' "$range"
+              printf '%s\n' "$log"
+              printf '\n</details>\n'
+            } >> "$RUNNER_TEMP/notes.md"
+          fi
+
+      - name: Dry run
+        if: steps.exists.outputs.exists == 'false' && inputs.dry_run
+        env:
+          TAG: ${{ steps.version.outputs.tag }}
+          PRERELEASE: ${{ steps.version.outputs.prerelease }}
+        run: |
+          {
+            echo "### Dry run — nothing published"
+            echo
+            echo "Would publish **$TAG** from \`${GITHUB_SHA:0:8}\` (prerelease: $PRERELEASE) with these notes:"
+            echo
+            echo '---'
+            cat "$RUNNER_TEMP/notes.md"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Publish
+        if: steps.exists.outputs.exists == 'false' && !inputs.dry_run
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.version.outputs.tag }}
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          # The tag is created by the release itself, at this commit, so a tag
+          # never exists without the notes that explain it.
+          gh release create "$TAG" \
+            --title "$VERSION" \
+            --target "$GITHUB_SHA" \
+            --notes-file "$RUNNER_TEMP/notes.md" \
+            ${{ steps.version.outputs.prerelease == 'true' && '--prerelease' || '' }}
+
+          {
+            echo "### Published $TAG"
+            echo
+            echo "$(gh release view "$TAG" --json url --jq .url)"
+            echo
+            echo "The update pill picks it up on its next check."
+          } >> "$GITHUB_STEP_SUMMARY"
